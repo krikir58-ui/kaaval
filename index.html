@@ -6,45 +6,72 @@
 body{font-family:sans-serif;margin:0;background:#f8fafc}
 header{background:#fff;border-bottom:2px solid #16a34a;padding:16px;display:flex;align-items:center;gap:10px;font-size:22px;font-weight:bold;color:#14532d}
 .box{margin:12px;background:#fff;border:2px solid #e5e7eb;border-radius:16px;padding:16px}
-button{width:100%;padding:14px;border:2px solid #111;background:#fff;border-radius:12px;font-size:16px;font-weight:bold;margin:8px 0;display:flex;align-items:center;gap:10px;justify-content:center}
+button{width:100%;padding:16px;border:2px solid #111;background:#fff;border-radius:12px;font-size:16px;font-weight:bold;margin:8px 0;display:flex;align-items:center;gap:10px;justify-content:center}
 input,select{width:100%;padding:14px;margin:8px 0;border:2px solid #ddd;border-radius:10px;font-size:16px;box-sizing:border-box}
 .card{border:2px solid #16a34a;border-radius:12px;padding:12px;margin:10px 0}
+.card img{width:100%;height:160px;object-fit:cover;border-radius:10px}
 .lost{border-color:#dc2626;background:#fef2f2}
 svg{width:22px;height:22px;stroke:#111;fill:none;stroke-width:2}
+.back{background:#111;color:#fff}
 </style></head><body>
-<header>
-<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/></svg>
-Kaaval
-</header>
-<div class="box">
-<button onclick="show('reg')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> En Porul Register Pannu</button>
-<button onclick="show('lost')"><svg viewBox="0 0 24 24"><path d="M12 3L2 21h20L12 3zM12 10v5M12 18h.01"/></svg> En Porul Lost</button>
-<button onclick="show('search')"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> Bike Kandupudichu</button>
+<header><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/></svg>Kaaval</header>
+<div id="home" class="box">
+<button onclick="page('reg')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>En Porul Register Pannu</button>
+<button onclick="page('lostPage')"><svg viewBox="0 0 24 24"><path d="M12 3L2 21h20L12 3zM12 10v5M12 18h.01"/></svg>En Porul Lost Aachu</button>
+<button onclick="page('search')"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Bike Kandupudichu</button>
+<button onclick="page('mypage')"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>En Porul Ellam - PIN Podu</button>
+<p style="text-align:center;color:#666">Palladam makkal ku safety</p>
 </div>
-<div id="reg" class="box">
+<div id="reg" class="box" style="display:none">
+<button class="back" onclick="page('home')">← Back</button>
 <h3>Register Pannu</h3>
 <input id="name" placeholder="Un Peru">
 <input id="phone" placeholder="Phone Number">
+<input id="pin" placeholder="Safety PIN - 4 Number Podu" maxlength="4" type="password">
 <select id="type"><option>Bike</option><option>Car</option><option>Cycle</option><option>Phone</option></select>
 <input id="num" placeholder="TN39 AB 1234">
+<input id="color" placeholder="Color - Black, Red">
+<input id="place" placeholder="Oor / Area - Palladam">
+<label>Photo Podu</label><input type="file" id="photo" accept="image/*">
 <button onclick="save()" style="background:#16a34a;color:#fff;border-color:#16a34a">Register Pannu</button>
 <p id="m"></p>
 </div>
-<div id="lost" class="box" style="display:none"><h3>En Porul</h3><div id="my"></div></div>
+<div id="lostPage" class="box" style="display:none">
+<button class="back" onclick="page('home')">← Back</button>
+<h3>Endha Porul Lost?</h3>
+<input id="lq" placeholder="Bike Number Podu">
+<label>Lost Photo Podu</label><input type="file" id="lphoto" accept="image/*">
+<input id="lplace" placeholder="Enga Lost Aachu?">
+<button onclick="markLost()" style="background:#dc2626;color:#fff;border-color:#dc2626">Lost Nu Podu</button>
+<p id="lm"></p>
+</div>
+<div id="mypage" class="box" style="display:none">
+<button class="back" onclick="page('home')">← Back</button>
+<h3>Un Porul</h3>
+<input id="upin" placeholder="Un PIN Podu" type="password">
+<button onclick="unlock()">Thira</button>
+<div id="my"></div>
+</div>
 <div id="search" class="box" style="display:none">
+<button class="back" onclick="page('home')">← Back</button>
 <h3>Bike Number Podu</h3>
 <input id="q" placeholder="TN39 AB 1234">
 <button onclick="search()" style="background:#2563eb;color:#fff;border-color:#2563eb">Thedu</button>
-<div id="res"></div><div id="lostList"></div>
+<div id="res"></div>
+<h3>Lost Porul Ellam</h3><div id="lostList"></div>
 </div>
 <script>
-let d=JSON.parse(localStorage.getItem('k')||'[]');
-if(!d.length){d=[{name:"Ramesh",phone:"98765XXXXX",type:"Bike",num:"TN39 AB 1234",lost:true}];localStorage.setItem('k',JSON.stringify(d))}
-function s(){localStorage.setItem('k',JSON.stringify(d))}
-function show(id){['reg','lost','search'].forEach(x=>document.getElementById(x).style.display='none');document.getElementById(id).style.display='block';render()}
-function save(){let n=name.value.trim(),num=document.getElementById('num').value.trim().toUpperCase();if(!n||!num)return alert('Peru, Number podu da');d.push({name:n,phone:phone.value,type:type.value,num:num,lost:false});s();m.innerText='Register Aayiduchu da '+num;render()}
-function render(){my.innerHTML=d.map((x,i)=>`<div class="card ${x.lost?'lost':''}"><b>${x.type} - ${x.num}</b><br>${x.name} - ${x.phone}<br>${x.lost?'LOST':'Safe'}<button onclick="t(${i})">${x.lost?'Found Aayiduchu':'Lost Nu Podu'}</button></div>`).join('');lostList.innerHTML=d.filter(x=>x.lost).map(x=>`<div class="card lost"><b>${x.num}</b><br>Owner: ${x.name} - ${x.phone}</div>`).join('')||'Lost onnum illa da'}
-function t(i){d[i].lost=!d[i].lost;s();render()}
-function search(){let q=document.getElementById('q').value.trim().toUpperCase();let f=d.find(x=>x.num==q);res.innerHTML=f?`<div class="card ${f.lost?'lost':''}">Kandupudichiten da!<br><b>${f.num}</b><br>Owner: ${f.name}<br>Phone: ${f.phone}</div>`:'Register aagala da'}
+let d=JSON.parse(localStorage.getItem('k2')||'[]');
+let photoData='',lphotoData='';
+photo.onchange=e=>{let r=new FileReader();r.onload=()=>photoData=r.result;if(e.target.files[0])r.readAsDataURL(e.target.files[0])}
+lphoto.onchange=e=>{let r=new FileReader();r.onload=()=>lphotoData=r.result;if(e.target.files[0])r.readAsDataURL(e.target.files[0])}
+function s(){localStorage.setItem('k2',JSON.stringify(d))}
+function page(id){['home','reg','lostPage','search','mypage'].forEach(x=>document.getElementById(x).style.display='none');document.getElementById(id).style.display='block';render()}
+function save(){let n=name.value.trim(),num=document.getElementById('num').value.trim().toUpperCase();if(!n||!num||!pin.value)return alert('Peru, Number, PIN podu da');d.push({name:n,phone:phone.value,pin:pin.value,type:type.value,num:num,color:color.value,place:place.value,photo:photoData,lost:false,lplace:''});s();m.innerText='Register Aayiduchu da '+num;photoData=''}
+function markLost(){let q=lq.value.trim().toUpperCase();let f=d.find(x=>x.num==q);if(!f)return lm.innerText='Indha number register illa da';f.lost=true;f.lplace=lplace.value;if(lphotoData)f.photo=lphotoData;s();lm.innerText='Lost nu potachu da!';lphotoData=''}
+function unlock(){let p=upin.value;my.innerHTML=d.filter(x=>x.pin==p).map(x=>`<div class="card ${x.lost?'lost':''}">${x.photo?`<img src="${x.photo}">`:''}<b>${x.type} - ${x.num}</b><br>${x.name} - ${x.phone}<br>Color: ${x.color} | ${x.place}<br>${x.lost?'LOST - '+x.lplace:'Safe'}<button onclick="t('${x.num}')">${x.lost?'Found Aayiduchu':'Lost Nu Podu'}</button></div>`).join('')||'PIN thappu da'}
+function t(num){let f=d.find(x=>x.num==num);f.lost=!f.lost;s();render();unlock()}
+function render(){lostList.innerHTML=d.filter(x=>x.lost).map(x=>`<div class="card lost">${x.photo?`<img src="${x.photo}">`:''}<b>${x.type} - ${x.num}</b><br>Color: ${x.color}<br>Enga: ${x.lplace||x.place}<br>Owner: ${x.name} 🔒</div>`).join('')||'Lost onnum illa da'}
+function search(){let q=document.getElementById('q').value.trim().toUpperCase();let f=d.find(x=>x.num==q);res.innerHTML=f?`<div class="card ${f.lost?'lost':''}">${f.photo?`<img src="${f.photo}">`:''}Kandupudichiten da!<br><b>${f.num}</b><br>${f.type} - ${f.color}<br>Owner: ${f.name}<br>Phone: ${f.lost?'🔒 Lost la phone kaataadhu':'📞 '+f.phone}</div>`:'Register aagala da'}
 render();
 </script></body></html>
