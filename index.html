@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="ta"><head><meta charset="UTF-8">
+<html lang="en" translate="no"><head><meta charset="UTF-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kaaval</title>
 <style>
@@ -13,15 +14,31 @@ input,select{width:100%;padding:14px;margin:8px 0;border:2px solid #ddd;border-r
 .lost{border-color:#dc2626;background:#fef2f2}
 svg{width:22px;height:22px;stroke:#111;fill:none;stroke-width:2}
 .back{background:#111;color:#fff}
+#enter{height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#enter svg{width:80px;height:80px;stroke:#16a34a}
+.big{background:#16a34a;color:#fff;border-color:#16a34a;font-size:20px;padding:18px}
 </style></head><body>
+
+<div id="enter">
+<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/></svg>
+<h1 style="color:#14532d;font-size:36px;margin:10px">Kaaval</h1>
+<p>En Porul Ku Safety</p>
+<button class="big" onclick="goIn()">Ulla Po →</button>
+<p style="color:#666">Palladam Makkal Ku</p>
+</div>
+
+<div id="app" style="display:none">
 <header><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/></svg>Kaaval</header>
+
 <div id="home" class="box">
 <button onclick="page('reg')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>En Porul Register Pannu</button>
 <button onclick="page('lostPage')"><svg viewBox="0 0 24 24"><path d="M12 3L2 21h20L12 3zM12 10v5M12 18h.01"/></svg>En Porul Lost Aachu</button>
 <button onclick="page('search')"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Bike Kandupudichu</button>
 <button onclick="page('mypage')"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>En Porul Ellam - PIN Podu</button>
+<button onclick="backOut()">← Veliya Po</button>
 <p style="text-align:center;color:#666">Palladam makkal ku safety</p>
 </div>
+
 <div id="reg" class="box" style="display:none">
 <button class="back" onclick="page('home')">← Back</button>
 <h3>Register Pannu</h3>
@@ -36,6 +53,7 @@ svg{width:22px;height:22px;stroke:#111;fill:none;stroke-width:2}
 <button onclick="save()" style="background:#16a34a;color:#fff;border-color:#16a34a">Register Pannu</button>
 <p id="m"></p>
 </div>
+
 <div id="lostPage" class="box" style="display:none">
 <button class="back" onclick="page('home')">← Back</button>
 <h3>Endha Porul Lost?</h3>
@@ -45,6 +63,7 @@ svg{width:22px;height:22px;stroke:#111;fill:none;stroke-width:2}
 <button onclick="markLost()" style="background:#dc2626;color:#fff;border-color:#dc2626">Lost Nu Podu</button>
 <p id="lm"></p>
 </div>
+
 <div id="mypage" class="box" style="display:none">
 <button class="back" onclick="page('home')">← Back</button>
 <h3>Un Porul</h3>
@@ -52,6 +71,7 @@ svg{width:22px;height:22px;stroke:#111;fill:none;stroke-width:2}
 <button onclick="unlock()">Thira</button>
 <div id="my"></div>
 </div>
+
 <div id="search" class="box" style="display:none">
 <button class="back" onclick="page('home')">← Back</button>
 <h3>Bike Number Podu</h3>
@@ -60,12 +80,16 @@ svg{width:22px;height:22px;stroke:#111;fill:none;stroke-width:2}
 <div id="res"></div>
 <h3>Lost Porul Ellam</h3><div id="lostList"></div>
 </div>
+</div>
+
 <script>
 let d=JSON.parse(localStorage.getItem('k2')||'[]');
 let photoData='',lphotoData='';
 photo.onchange=e=>{let r=new FileReader();r.onload=()=>photoData=r.result;if(e.target.files[0])r.readAsDataURL(e.target.files[0])}
 lphoto.onchange=e=>{let r=new FileReader();r.onload=()=>lphotoData=r.result;if(e.target.files[0])r.readAsDataURL(e.target.files[0])}
 function s(){localStorage.setItem('k2',JSON.stringify(d))}
+function goIn(){document.getElementById('enter').style.display='none';document.getElementById('app').style.display='block'}
+function backOut(){document.getElementById('app').style.display='none';document.getElementById('enter').style.display='flex'}
 function page(id){['home','reg','lostPage','search','mypage'].forEach(x=>document.getElementById(x).style.display='none');document.getElementById(id).style.display='block';render()}
 function save(){let n=name.value.trim(),num=document.getElementById('num').value.trim().toUpperCase();if(!n||!num||!pin.value)return alert('Peru, Number, PIN podu da');d.push({name:n,phone:phone.value,pin:pin.value,type:type.value,num:num,color:color.value,place:place.value,photo:photoData,lost:false,lplace:''});s();m.innerText='Register Aayiduchu da '+num;photoData=''}
 function markLost(){let q=lq.value.trim().toUpperCase();let f=d.find(x=>x.num==q);if(!f)return lm.innerText='Indha number register illa da';f.lost=true;f.lplace=lplace.value;if(lphotoData)f.photo=lphotoData;s();lm.innerText='Lost nu potachu da!';lphotoData=''}
