@@ -1,101 +1,117 @@
 <!DOCTYPE html>
-<html lang="en" translate="no"><head><meta charset="UTF-8">
-<meta name="google" content="notranslate">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kaaval</title>
 <style>
-body{font-family:sans-serif;margin:0;background:#f8fafc}
-header{background:#fff;border-bottom:2px solid #16a34a;padding:16px;display:flex;align-items:center;gap:10px;font-size:22px;font-weight:bold;color:#14532d}
-.box{margin:12px;background:#fff;border:2px solid #e5e7eb;border-radius:16px;padding:16px}
-button{width:100%;padding:16px;border:2px solid #111;background:#fff;border-radius:12px;font-size:16px;font-weight:bold;margin:8px 0;display:flex;align-items:center;gap:10px;justify-content:center}
-input,select{width:100%;padding:14px;margin:8px 0;border:2px solid #ddd;border-radius:10px;font-size:16px;box-sizing:border-box}
-.card{border:2px solid #16a34a;border-radius:12px;padding:12px;margin:10px 0}
-.card img{width:100%;height:160px;object-fit:cover;border-radius:10px}
-.lost{border-color:#dc2626;background:#fef2f2}
-svg{width:22px;height:22px;stroke:#111;fill:none;stroke-width:2}
-.back{background:#111;color:#fff}
-#enter{height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
-#enter svg{width:80px;height:80px;stroke:#16a34a}
-.big{background:#16a34a;color:#fff;border-color:#16a34a;font-size:20px;padding:18px}
-</style></head><body>
+*{box-sizing:border-box;font-family:sans-serif}
+body{margin:0;background:#f8fafc;padding:16px;padding-bottom:90px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:900}.logo span{color:#16a34a}
+.banner{background:#15803d;color:white;border-radius:20px;padding:20px;margin-top:16px;display:flex;justify-content:space-between;align-items:center}
+.banner h2{margin:0}.banner p{margin:6px 0 0;font-size:13px;opacity:.9}
+.title{display:flex;justify-content:space-between;margin:22px 0 12px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center}
+.item{background:white;padding:14px 4px;border-radius:16px;border:1px solid #e2e8f0;cursor:pointer}
+.ic{width:48px;height:48px;margin:auto;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.item p{font-size:11px;font-weight:bold;margin:6px 0 0}
+.list{background:white;border-radius:16px;border:1px solid #e2e8f0;padding:6px 14px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f1f5f9;cursor:pointer}
+.row small{color:#64748b;display:block;font-size:12px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;align-items:center;padding:8px;border-top:1px solid #e2e8f0}
+.nav button{background:none;border:none;font-size:11px;font-weight:bold;color:#64748b;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav .mid{background:#16a34a;color:white;width:56px;height:56px;border-radius:50%;margin-top:-24px;border:4px solid white;box-shadow:0 4px 12px rgba(0,0,0,.2);justify-content:center}
+.page{display:none}.show{display:block}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #cbd5e1;border-radius:12px}
+.btn{width:100%;padding:13px;border:none;border-radius:12px;color:white;font-weight:bold;margin-top:8px}
+.red{background:#dc2626}.green{background:#16a34a}.blue{background:#2563eb}
+.card{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin-top:12px}
+svg{width:26px;height:26px;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
 
-<div id="enter">
-<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/></svg>
-<h1 style="color:#14532d;font-size:36px;margin:10px">Kaaval</h1>
-<p>En Porul Ku Safety</p>
-<button class="big" onclick="goIn()">Ulla Po →</button>
-<p style="color:#666">Palladam Makkal Ku</p>
+<div class="top">
+<div><div class="logo">KAA<span>VAL</span></div><div style="font-size:11px;color:#16a34a">Palladam Bike Safety</div></div>
+<svg viewBox="0 0 24 24" stroke="#334155"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
 </div>
 
-<div id="app" style="display:none">
-<header><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/></svg>Kaaval</header>
-
-<div id="home" class="box">
-<button onclick="page('reg')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>En Porul Register Pannu</button>
-<button onclick="page('lostPage')"><svg viewBox="0 0 24 24"><path d="M12 3L2 21h20L12 3zM12 10v5M12 18h.01"/></svg>En Porul Lost Aachu</button>
-<button onclick="page('search')"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Bike Kandupudichu</button>
-<button onclick="page('mypage')"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>En Porul Ellam - PIN Podu</button>
-<button onclick="backOut()">← Veliya Po</button>
-<p style="text-align:center;color:#666">Palladam makkal ku safety</p>
+<div id="home" class="page show">
+<div class="banner">
+<div><h2>Vanakkam da</h2><p>Un bike ku Kaaval iruku da<br>Palladam la bayam illa da</p></div>
+<svg viewBox="0 0 24 24" stroke="white" style="width:60px;height:60px"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1" fill="white"/><circle cx="15" cy="14" r="1" fill="white"/><path d="M9 18h6"/></svg>
 </div>
 
-<div id="reg" class="box" style="display:none">
-<button class="back" onclick="page('home')">← Back</button>
-<h3>Register Pannu</h3>
-<input id="name" placeholder="Un Peru">
-<input id="phone" placeholder="Phone Number">
-<input id="pin" placeholder="Safety PIN - 4 Number Podu" maxlength="4" type="password">
-<select id="type"><option>Bike</option><option>Car</option><option>Cycle</option><option>Phone</option></select>
-<input id="num" placeholder="TN39 AB 1234">
-<input id="color" placeholder="Color - Black, Red">
-<input id="place" placeholder="Oor / Area - Palladam">
-<label>Photo Podu</label><input type="file" id="photo" accept="image/*">
-<button onclick="save()" style="background:#16a34a;color:#fff;border-color:#16a34a">Register Pannu</button>
-<p id="m"></p>
+<div class="title">Quick Services <span style="color:#16a34a;font-size:13px">View All ›</span></div>
+<div class="grid">
+
+<div class="item" onclick="page('reg')"><div class="ic" style="background:#fee2e2"><svg viewBox="0 0 24 24" stroke="#dc2626"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M5.5 17.5L9 10h4l2 7.5M13 10l3-4h2"/></svg></div><p>Register</p></div>
+
+<div class="item" onclick="page('search')"><div class="ic" style="background:#dcfce7"><svg viewBox="0 0 24 24" stroke="#16a34a"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><p>Search</p></div>
+
+<div class="item" onclick="page('lostPage')"><div class="ic" style="background:#dbeafe"><svg viewBox="0 0 24 24" stroke="#2563eb"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg></div><p>Lost</p></div>
+
+<div class="item" onclick="page('mypage')"><div class="ic" style="background:#fef3c7"><svg viewBox="0 0 24 24" stroke="#d97706"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><p>En Porul</p></div>
+
+<div class="item" onclick="page('help')"><div class="ic" style="background:#e0e7ff"><svg viewBox="0 0 24 24" stroke="#4f46e5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg></div><p>Help</p></div>
+
+<div class="item" onclick="page('search')"><div class="ic" style="background:#fce7f3"><svg viewBox="0 0 24 24" stroke="#db2777"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div><p>Photo</p></div>
+
+<div class="item" onclick="page('lostPage')"><div class="ic" style="background:#dcfce7"><svg viewBox="0 0 24 24" stroke="#16a34a"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><p>Location</p></div>
+
+<div class="item" onclick="page('help')"><div class="ic" style="background:#fee2e2"><svg viewBox="0 0 24 24" stroke="#dc2626"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><p>Call</p></div>
+
 </div>
 
-<div id="lostPage" class="box" style="display:none">
-<button class="back" onclick="page('home')">← Back</button>
-<h3>Endha Porul Lost?</h3>
-<input id="lq" placeholder="Bike Number Podu">
-<label>Lost Photo Podu</label><input type="file" id="lphoto" accept="image/*">
-<input id="lplace" placeholder="Enga Lost Aachu?">
-<button onclick="markLost()" style="background:#dc2626;color:#fff;border-color:#dc2626">Lost Nu Podu</button>
-<p id="lm"></p>
+<div class="title">Explore More</div>
+<div class="list">
+<div class="row" onclick="page('reg')"><div><b>En Bike Register</b><small>Un bike ah safe pannu da</small></div><span>›</span></div>
+<div class="row" onclick="page('search')"><div><b>Bike Thedu</b><small>Number pota yaarudhu nu theriyum</small></div><span>›</span></div>
+<div class="row" onclick="page('lostPage')"><div><b>Lost Aana</b><small>Udaney ellarukum sollu da</small></div><span>›</span></div>
+<div class="row" onclick="page('help')"><div><b>Help</b><small>Epdi use pannanum nu inga paaru</small></div><span>›</span></div>
+</div>
 </div>
 
-<div id="mypage" class="box" style="display:none">
-<button class="back" onclick="page('home')">← Back</button>
-<h3>Un Porul</h3>
-<input id="upin" placeholder="Un PIN Podu" type="password">
-<button onclick="unlock()">Thira</button>
-<div id="my"></div>
-</div>
+<div id="reg" class="page">
+<button class="btn blue" onclick="page('home')">← Back</button><h2>Register Pannu da</h2>
+<input id="rnum" placeholder="Bike Number - TN48AB1234"><input id="rname" placeholder="Un Peru"><input id="rphone" placeholder="Phone Number"><input id="rpin" type="password" placeholder="PIN podu da">
+<button class="btn red" onclick="registerBike()">Register Pannu</button><p id="rmsg"></p></div>
 
-<div id="search" class="box" style="display:none">
-<button class="back" onclick="page('home')">← Back</button>
-<h3>Bike Number Podu</h3>
-<input id="q" placeholder="TN39 AB 1234">
-<button onclick="search()" style="background:#2563eb;color:#fff;border-color:#2563eb">Thedu</button>
-<div id="res"></div>
-<h3>Lost Porul Ellam</h3><div id="lostList"></div>
-</div>
+<div id="search" class="page">
+<button class="btn blue" onclick="page('home')">← Back</button><h2>Bike Thedu</h2>
+<input id="snum" placeholder="Bike Number podu da"><button class="btn green" onclick="searchBike()">Thedu</button><div id="sresult"></div></div>
+
+<div id="lostPage" class="page">
+<button class="btn blue" onclick="page('home')">← Back</button><h2>Lost Pannu</h2>
+<input id="lnum" placeholder="Lost Bike Number"><input id="lplace" placeholder="Enga lost aachu?"><button class="btn blue" onclick="lostBike()">Lost Nu Podu</button><p id="lmsg"></p></div>
+
+<div id="mypage" class="page">
+<button class="btn blue" onclick="page('home')">← Back</button><h2>En Porul</h2>
+<input id="mpin" type="password" placeholder="Un PIN podu da"><button class="btn blue" onclick="myPage()">En Porul Kaatu</button><div id="mresult"></div></div>
+
+<div id="help" class="page">
+<button class="btn blue" onclick="page('home')">← Back</button><h2>Help</h2>
+<div class="card"><b>1. Register</b><p>Bike number + PIN podu da</p></div>
+<div class="card"><b>2. Search</b><p>Owner peru theriyum, phone theriyadhu</p></div>
+<div class="card"><b>3. Lost</b><p>Lost aana udane podu da</p></div></div>
+
+<div class="nav">
+<button onclick="page('home')"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button>
+<button onclick="page('search')"><svg viewBox="0 0 24 24" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search</button>
+<button class="mid" onclick="page('search')"><svg viewBox="0 0 24 24" stroke="white"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></button>
+<button onclick="page('mypage')"><svg viewBox="0 0 24 24" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>En Porul</button>
+<button onclick="page('help')"><svg viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>Help</button>
 </div>
 
 <script>
-let d=JSON.parse(localStorage.getItem('k2')||'[]');
-let photoData='',lphotoData='';
-photo.onchange=e=>{let r=new FileReader();r.onload=()=>photoData=r.result;if(e.target.files[0])r.readAsDataURL(e.target.files[0])}
-lphoto.onchange=e=>{let r=new FileReader();r.onload=()=>lphotoData=r.result;if(e.target.files[0])r.readAsDataURL(e.target.files[0])}
-function s(){localStorage.setItem('k2',JSON.stringify(d))}
-function goIn(){document.getElementById('enter').style.display='none';document.getElementById('app').style.display='block'}
-function backOut(){document.getElementById('app').style.display='none';document.getElementById('enter').style.display='flex'}
-function page(id){['home','reg','lostPage','search','mypage'].forEach(x=>document.getElementById(x).style.display='none');document.getElementById(id).style.display='block';render()}
-function save(){let n=name.value.trim(),num=document.getElementById('num').value.trim().toUpperCase();if(!n||!num||!pin.value)return alert('Peru, Number, PIN podu da');d.push({name:n,phone:phone.value,pin:pin.value,type:type.value,num:num,color:color.value,place:place.value,photo:photoData,lost:false,lplace:''});s();m.innerText='Register Aayiduchu da '+num;photoData=''}
-function markLost(){let q=lq.value.trim().toUpperCase();let f=d.find(x=>x.num==q);if(!f)return lm.innerText='Indha number register illa da';f.lost=true;f.lplace=lplace.value;if(lphotoData)f.photo=lphotoData;s();lm.innerText='Lost nu potachu da!';lphotoData=''}
-function unlock(){let p=upin.value;my.innerHTML=d.filter(x=>x.pin==p).map(x=>`<div class="card ${x.lost?'lost':''}">${x.photo?`<img src="${x.photo}">`:''}<b>${x.type} - ${x.num}</b><br>${x.name} - ${x.phone}<br>Color: ${x.color} | ${x.place}<br>${x.lost?'LOST - '+x.lplace:'Safe'}<button onclick="t('${x.num}')">${x.lost?'Found Aayiduchu':'Lost Nu Podu'}</button></div>`).join('')||'PIN thappu da'}
-function t(num){let f=d.find(x=>x.num==num);f.lost=!f.lost;s();render();unlock()}
-function render(){lostList.innerHTML=d.filter(x=>x.lost).map(x=>`<div class="card lost">${x.photo?`<img src="${x.photo}">`:''}<b>${x.type} - ${x.num}</b><br>Color: ${x.color}<br>Enga: ${x.lplace||x.place}<br>Owner: ${x.name} 🔒</div>`).join('')||'Lost onnum illa da'}
-function search(){let q=document.getElementById('q').value.trim().toUpperCase();let f=d.find(x=>x.num==q);res.innerHTML=f?`<div class="card ${f.lost?'lost':''}">${f.photo?`<img src="${f.photo}">`:''}Kandupudichiten da!<br><b>${f.num}</b><br>${f.type} - ${f.color}<br>Owner: ${f.name}<br>Phone: ${f.lost?'🔒 Lost la phone kaataadhu':'📞 '+f.phone}</div>`:'Register aagala da'}
-render();
-</script></body></html>
+function page(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');window.scrollTo(0,0)}
+function getDB(){return JSON.parse(localStorage.getItem('kaaval')||'[]')}
+function setDB(d){localStorage.setItem('kaaval',JSON.stringify(d))}
+function registerBike(){let n=document.getElementById('rnum').value.trim().toUpperCase(),pin=document.getElementById('rpin').value;if(!n||!pin){alert('Number um PIN um podu da');return}let db=getDB();db=db.filter(x=>x.num!=n);db.push({num:n,name:document.getElementById('rname').value,phone:document.getElementById('rphone').value,pin:pin,status:'Safe'});setDB(db);document.getElementById('rmsg').innerHTML='✅ Register aayiduchu da '+n}
+function searchBike(){let n=document.getElementById('snum').value.trim().toUpperCase();let f=getDB().find(x=>x.num==n);let b=document.getElementById('sresult');if(f)b.innerHTML='<div class="card"><b>✅ Kandupudichiten da!</b><p>'+f.num+'<br>Owner: '+f.name+'<br>Status: '+f.status+'</p></div>';else b.innerHTML='<div class="card"><b>❌ Register aagala da</b></div>'}
+function lostBike(){let n=document.getElementById('lnum').value.trim().toUpperCase();let db=getDB();let f=db.find(x=>x.num==n);if(f){f.status='LOST';setDB(db);document.getElementById('lmsg').innerHTML='🚨 Lost nu potachu da!'}else document.getElementById('lmsg').innerHTML='First register pannu da'}
+function myPage(){let pin=document.getElementById('mpin').value;let f=getDB().find(x=>x.pin==pin);let b=document.getElementById('mresult');if(f)b.innerHTML='<div class="card"><b>'+f.num+'</b><p>'+f.name+'<br>'+f.phone+'<br>'+f.status+'</p></div>';else b.innerHTML='<div class="card">❌ Thappu PIN da</div>'}
+</script>
+</body>
+</html>
